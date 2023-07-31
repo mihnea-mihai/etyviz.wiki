@@ -20,8 +20,8 @@ pg_dump etyviz --format=c --verbose --no-unlogged-table-data > etyviz.dump
 
 It might be wise to rename the file by adding version.
 
-# On the server
-Simply restore the whole file.
+## On the server
+Simply restore the whole file with `pg_restore`.
 
 ```bash
 pg_restore etyviz.dump --create --clean --if-exists --no-owner
