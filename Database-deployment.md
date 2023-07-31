@@ -6,13 +6,13 @@ Navigate to the cloned repository's home directory and run
 source initdb.sh
 ```
 
-Make sure you understand what the file does before rushing it.
+Make sure you understand what the file does before running it.
 
 # Server deployment
 ## On the main machine
 Dump everything using `pg_dump`
 
-Here we take advantage of the fact that the intermediate tables used in the generation are unlogged, so we can easily exclude them from the dump.
+Here we take advantage of the fact that the intermediate tables used in the generation are unlogged, so we can easily exclude them from the data dump.
 
 ```bash
 pg_dump etyviz --format=c --verbose --no-unlogged-table-data > etyviz.dump
