@@ -19,7 +19,7 @@ Switch to the newly created user
 su etyviz --login
 ```
 
-Create the `.ssh` folder and copy `root`s configuration for `etyviz` as well.
+Create the `.ssh` folder and copy `root`'s configuration for `etyviz` as well.
 
 ```sh
 mkdir .ssh
@@ -32,6 +32,26 @@ You can now log out and reconnect using SSH directly to the `etyviz` user.
 
 ```sh
 git clone https://github.com/mihnea-mihai/etyviz
+cd etyviz
+cd sql
+mkdir dump
+cd dump
+wget https://github.com/mihnea-mihai/etyviz/releases/latest/download/etyviz.dump
 ```
 
-Python 3.11
+
+# Postgres
+sudo apt install postgresql
+sudo apt install postgresql-client-common
+sudo -u postgres createuser etyviz --superuser
+
+
+pg_restore 
+createdb
+pg_restore etyviz.dump --dbname=etyviz --create --clean --if-exists --no-owner
+pg_restore etyviz.dump --dbname=postgres --create --clean --if-exists --no-owner --verbose
+
+etyviz@etyviz:~/etyviz$ python3 -m venv .venv
+etyviz@etyviz:~/etyviz$ source .venv/bin/activate
+(.venv) etyviz@etyviz:~/etyviz$ pip install -r requirements.txt
+pip install -e .
