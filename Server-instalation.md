@@ -30,6 +30,8 @@ You can now log out and reconnect using SSH directly to the `etyviz` user.
 
 # Clone the repository
 
-
+```sh
+git clone https://github.com/mihnea-mihai/etyviz
+```
 
 Python 3.11
