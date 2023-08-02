@@ -15,7 +15,7 @@ Dump everything using `pg_dump`
 Here we take advantage of the fact that the intermediate tables used in the generation are unlogged, so we can easily exclude them from the data dump.
 
 ```bash
-pg_dump etyviz --format=c --verbose --no-unlogged-table-data > etyviz.dump
+pg_dump etyviz --format=c --verbose --no-unlogged-table-data > sql/dump/etyviz.dump
 ```
 
 It might be wise to rename the file by adding version.
