@@ -55,3 +55,10 @@ etyviz@etyviz:~/etyviz$ python3 -m venv .venv
 etyviz@etyviz:~/etyviz$ source .venv/bin/activate
 (.venv) etyviz@etyviz:~/etyviz$ pip install -r requirements.txt
 pip install -e .
+
+
+sudo apt install nginx
+sudo systemctl enable nginx
+
+
+sudo apt install graphviz
