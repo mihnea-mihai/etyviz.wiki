@@ -10,6 +10,8 @@ apt install postgresql -y
 apt install graphviz -y
 ```
 
+sysctl -w net.ipv4.ip_unprivileged_port_start=80
+
 # Create another user
 
 Create the `server` user.
