@@ -54,7 +54,9 @@ Clone the repository and set up the environment.
 git clone https://github.com/mihnea-mihai/etyviz
 cd etyviz
 pip install -r requirements
+pip install -e .
 ```
+
 ## Database
 
 Download the dump and restore the database.
@@ -62,4 +64,10 @@ Download the dump and restore the database.
 ```sh
 wget https://github.com/mihnea-mihai/etyviz/releases/latest/download/etyviz.dump
 pg_restore etyviz.dump --dbname=postgres --create --clean --if-exists --no-owner --verbose
+```
+
+## Open the server
+
+```sh
+python3 -m app
 ```
