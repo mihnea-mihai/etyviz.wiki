@@ -1,6 +1,10 @@
 # Prerequisites
 
-Login as `root` to the machine and ensure Python, PostgreSQL and Graphviz are installed.
+`root` access is presumed.
+
+## Software
+
+Ensure Python, pip, PostgreSQL and Graphviz are installed and/or upgraded.
 
 ```sh
 # apt install python3.11-full
@@ -10,7 +14,13 @@ apt install postgresql -y
 apt install graphviz -y
 ```
 
+## Configuration
+
+Enable non-`root` users to open HTTP ports.
+
+```sh
 sysctl -w net.ipv4.ip_unprivileged_port_start=80
+```
 
 # Create another user
 
@@ -34,23 +44,22 @@ chown server authorized_keys
 
 You can now log out and reconnect using SSH directly to the `server` user.
 
-# Clone the repository and download the dump
+# Build
+
+## Repository
+
+Clone the repository and set up the environment.
 
 ```sh
 git clone https://github.com/mihnea-mihai/etyviz
-wget https://github.com/mihnea-mihai/etyviz/releases/latest/download/etyviz.dump
+cd etyviz
+pip install -r requirements
 ```
-## Restore the database
+## Database
+
+Download the dump and restore the database.
 
 ```sh
+wget https://github.com/mihnea-mihai/etyviz/releases/latest/download/etyviz.dump
 pg_restore etyviz.dump --dbname=postgres --create --clean --if-exists --no-owner --verbose
 ```
-
-## Prepare the environment
-
-```sh
-pip install -r requirements
-pip install -e .
-```
-
-
