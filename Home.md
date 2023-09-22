@@ -1,7 +1,6 @@
 Welcome to the etyviz wiki!
 
 ```mermaid
-
 graph LR
 
 subgraph pre
@@ -11,13 +10,12 @@ end
 
 subgraph core
     pre.entry & core.lang[lang] --> core.node[node]
-    pre.link & core.node --> core.edge[edge] --> core.graph[graph]
+    pre.link & core.node --> core.edge[edge] --> core.grph[graph]
 end
 
 subgraph ui
     core.node & core.lang --> ui.node[node]
     %% core.edge & ui.node --> ui.edge[edge]
-    ui.node & core.graph --> ui.graph[graph]
+    ui.node & core.grph --> ui.grph[graph]
 end
-
 ```
