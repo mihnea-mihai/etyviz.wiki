@@ -1,20 +1,23 @@
 Welcome to the etyviz wiki!
 
 ```mermaid
-graph TB
 
-subgraph filldb
-    %% direction TB
-    staging --parse_entry--> entry --> raw_template --> template
-    template --> expanded_template --> raw_link --> real_raw_link
+graph LR
+
+subgraph pre
+    pre.staging[staging] --> pre.entry[entry]
+    pre.entry --> pre.link[link]
 end
 
 subgraph core
-    %% direction TB
-    entry --"fill_word()"--> word
-    word --"word_dot()"--> word
-    link_type --> expanded_template & raw_link
-    language --> real_raw_link --"fill_link()"--> link
-    word ------> link
+    pre.entry & core.lang[lang] --> core.node[node]
+    pre.link & core.node --> core.edge[edge] --> core.graph[graph]
 end
+
+subgraph ui
+    core.node & core.lang --> ui.node[node]
+    %% core.edge & ui.node --> ui.edge[edge]
+    ui.node & core.graph --> ui.graph[graph]
+end
+
 ```
