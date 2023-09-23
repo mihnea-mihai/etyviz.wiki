@@ -53,7 +53,7 @@ Clone the repository and set up the environment.
 ```sh
 git clone https://github.com/mihnea-mihai/etyviz
 cd etyviz
-pip install -r requirements
+pip install -r requirements.txt
 pip install -e .
 ```
 
