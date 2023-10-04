@@ -72,3 +72,6 @@ pg_restore etyviz.dump --dbname=postgres --create --clean --if-exists --no-owner
 ```sh
 python3 -m app
 ```
+
+
+sysctl -w net.ipv4.ip_unprivileged_port_start=80
